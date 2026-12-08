@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Greek Advent Calendar: Luke 2</title>
+<meta name="claude:search" content="An advent calendar for learning to read the Christmas story (Luke 2:1-20) in New Testament Greek. Each day from 7 to 25 December opens a door with a verse, vocabulary and one grammar idea. Similar to a daily Koine Greek study plan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f3ea;--card:#fffdf7;--ink:#2a2420;--mute:#6f655b;--acc:#8b2e2e;--gold:#b88a2a;--line:#e2d9c6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1815;--card:#26221d;--ink:#efe8da;--mute:#a69a89;--acc:#e08a7a;--gold:#d9b25a;--line:#3a342c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1815;--card:#26221d;--ink:#efe8da;--mute:#a69a89;--acc:#e08a7a;--gold:#d9b25a;--line:#3a342c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0 .1em;color:var(--acc)}
+.sub{color:var(--mute);margin:0 0 16px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin:14px 0}
+.door{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 4px;cursor:pointer;color:var(--ink);font:inherit;text-align:center}
+.door b{display:block;font-size:1.3rem;color:var(--acc)}
+.door span{font-size:.7rem;color:var(--mute)}
+.door.today{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.door.done{background:var(--line)}
+.door.sel{outline:2px solid var(--acc)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.panel h2{margin:0 0 2px;font-size:1.2rem}
+.ref{color:var(--mute);font-size:.85rem;margin:0 0 10px}
+.gk{font-size:1.35rem;line-height:1.7;border-left:3px solid var(--gold);padding-left:12px;margin:8px 0}
+.en{color:var(--mute);font-style:italic;margin:0 0 12px}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin:14px 0 4px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 14px;padding:0;list-style:none;margin:0}
+.words li{border-bottom:1px dotted var(--line);padding:2px 0}
+.words b{font-size:1.05rem}
+.gram{margin:0}
+button.mark{margin-top:14px;font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+button.mark.on{background:var(--acc);color:var(--bg)}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.nav button{font:inherit;background:none;border:none;color:var(--mute);cursor:pointer;padding:4px 0}
+.tip{font-size:.85rem;color:var(--mute);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Ἀδβέντος ἡμερολόγιον</h1>
+<p class="sub">A Greek advent calendar: reading Luke 2:1–20, 7–24 December</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="sub" id="count"></div>
+<div class="grid" id="grid"></div>
+<div class="panel" id="panel"></div>
+<p class="tip">Tip: read each day’s Greek aloud three times, then re-read all earlier days’ verses. Ignore accents at first; just learn which syllable feels stressed. Pronunciation: β = b, γ = g (γγ = ng), δ = d, η = ee, θ = th, ξ = ks, υ = u/ü, φ = f, χ = kh, ψ = ps, ω = o (long).</p>
+</main>
+<script>
+var D=[
+[7,"First steps: letters & “it happened”","2:1a","Ἐγένετο δὲ ἐν ταῖς ἡμέραις ἐκείναις","Now it happened in those days",
+[["ἐγένετο","it happened / became (γίνομαι)"],["δέ","and, but, now (never first)"],["ἐν","in (+ dative)"],["ἡμέρα, -ας","day"],["ἐκεῖνος","that, those"]],
+"Learn the alphabet and the rough breathing mark (ἡ = “hē”). Luke loves Ἐγένετο δέ, “it happened that…”, a Septuagint-style opener you will see again. The ταῖς ἡμέραις ending signals dative plural, “in the days”."],
+[8,"The article: ὁ ἡ τό","2:1b","ἐξῆλθεν δόγμα παρὰ Καίσαρος Αὐγούστου ἀπογράφεσθαι πᾶσαν τὴν οἰκουμένην","a decree went out from Caesar Augustus that all the inhabited world be registered",
+[["ἐξῆλθεν","went out (ἐξέρχομαι)"],["δόγμα","decree"],["παρά","from (+ gen.)"],["Καῖσαρ","Caesar"],["ἀπογράφω","to register, enrol"],["πᾶς, πᾶσα, πᾶν","all, every"],["οἰκουμένη","the inhabited world"]],
+"The Greek article (the) agrees with its noun in gender, number and case: τὴν οἰκουμένην is feminine accusative singular. Memorise the nominative: ὁ (m), ἡ (f), τό (n), οἱ, αἱ, τά."],
+[9,"Noun cases","2:3–4","Ἀνέβη δὲ καὶ Ἰωσὴφ ἀπὸ τῆς Γαλιλαίας ἐκ πόλεως Ναζαρὲτ εἰς τὴν Ἰουδαίαν εἰς πόλιν Δαυὶδ ἥτις καλεῖται Βηθλέεμ","And Joseph also went up from Galilee, out of the town of Nazareth, to Judea, to the city of David, which is called Bethlehem",
+[["ἀναβαίνω","go up"],["καί","and, also, even"],["ἀπό","from (+ gen.)"],["ἐκ","out of (+ gen.)"],["εἰς","into, to (+ acc.)"],["πόλις, -εως","city"],["καλέω","call (passive: be called)"]],
+"Cases do the job of English word order and small words. Nominative = subject, accusative = object/direction, genitive = “of/from”, dative = “to/for/in/with”. Prepositions pick a case: ἐκ πόλεως (gen.), εἰς πόλιν (acc.)."],
+[10,"Prepositions in motion","2:4–5","διὰ τὸ εἶναι αὐτὸν ἐξ οἴκου καὶ πατριᾶς Δαυίδ, ἀπογράψασθαι σὺν Μαριὰμ τῇ ἐμνηστευμένῃ αὐτῷ","because he was of the house and lineage of David, to register with Mary, who was betrothed to him",
+[["διά + acc.","because of"],["εἶναι","to be (infinitive)"],["οἶκος","house"],["πατριά","family, lineage"],["σύν","with (+ dat.)"],["μνηστεύω","betroth"]],
+"Prepositions often change meaning with the case: διά + genitive = “through”, διά + accusative = “because of”. διὰ τὸ εἶναι is a common pattern: διὰ τό + infinitive = “because he was”."],
+[11,"Verb tenses: aorist","2:6","ἐγένετο δὲ ἐν τῷ εἶναι αὐτοὺς ἐκεῖ ἐπλήσθησαν αἱ ἡμέραι τοῦ τεκεῖν αὐτήν","And it happened, while they were there, that the days were completed for her to give birth",
+[["ἐκεῖ","there"],["πίμπλημι","fill, fulfil (ἐπλήσθησαν: were filled)"],["τίκτω","give birth (aorist ἔτεκον)"],["αὐτός, -ή, -ό","he/she/it; (same)"]],
+"The aorist is the basic “simple past” of narrative. It often has an augment ε- at the front: ἔτεκεν, ἐξῆλθεν, ἐγένετο. Spot the augment and you spot the past tense. τοῦ + infinitive expresses purpose or result (“for her to give birth”)."],
+[12,"Birth and the manger","2:7","καὶ ἔτεκεν τὸν υἱὸν αὐτῆς τὸν πρωτότοκον, καὶ ἐσπαργάνωσεν αὐτὸν καὶ ἀνέκλινεν αὐτὸν ἐν φάτνῃ, διότι οὐκ ἦν αὐτοῖς τόπος ἐν τῷ καταλύματι","and she gave birth to her firstborn son, and wrapped him in cloths and laid him in a manger, because there was no place for them in the guest room",
+[["υἱός","son"],["πρωτότοκος","firstborn"],["σπαργανόω","wrap in cloths"],["ἀνακλίνω","lay down"],["φάτνη","manger"],["οὐκ / οὐ","not"],["τόπος","place"],["κατάλυμα","guest room, lodging"]],
+"Possessives are usually genitive pronouns: τὸν υἱὸν αὐτῆς = “the son of her” = her son. Note the repeated article: τὸν υἱὸν … τὸν πρωτότοκον, the “sandwich” that makes an adjective attributive."],
+[13,"The verb “to be”","2:7–8","ἦν αὐτοῖς τόπος … Καὶ ποιμένες ἦσαν ἐν τῇ χώρᾳ τῇ αὐτῇ","there was a place for them … And there were shepherds in the same region",
+[["εἰμί","I am"],["ἦν / ἦσαν","he was / they were"],["ἐστίν","he/she/it is"],["ἔσται","he/she/it will be"],["χώρα","region, country"],["ὁ αὐτός","the same"]],
+"εἰμί: εἰμί, εἶ, ἐστίν, ἐσμέν, ἐστέ, εἰσίν. Past: ἦν, ἦσαν. Future: ἔσται. The dative with “to be” shows possession: ἦν αὐτοῖς τόπος = “there was a place for them”, i.e. they had a place."],
+[15,"Shepherds & participles","2:8","ἀγραυλοῦντες καὶ φυλάσσοντες φυλακὰς τῆς νυκτὸς ἐπὶ τὴν ποίμνην αὐτῶν","living out in the fields and keeping watch by night over their flock",
+[["ποιμήν, -ένος","shepherd"],["ἀγραυλέω","live in the fields"],["φυλάσσω","guard, keep"],["φυλακή","watch (of the night)"],["νύξ, νυκτός","night"],["ποίμνη","flock"]],
+"A participle is a verbal adjective, “-ing”: φυλάσσοντες = “keeping watch”. Present participles end in -ων / -ουσα / -ον (stem -οντ-). Third-declension nouns change stem in the genitive: νύξ → νυκτός, ποιμήν → ποιμένος."],
+[16,"The angel appears","2:9","καὶ ἄγγελος κυρίου ἐπέστη αὐτοῖς καὶ δόξα κυρίου περιέλαμψεν αὐτούς, καὶ ἐφοβήθησαν φόβον μέγαν","and an angel of the Lord stood before them and the glory of the Lord shone around them, and they were terrified with great fear",
+[["ἄγγελος","angel, messenger"],["κύριος","Lord"],["ἐφίστημι","stand by, appear"],["δόξα","glory"],["περιλάμπω","shine around"],["φοβέομαι","fear"],["φόβος","fear"],["μέγας, μεγάλη","great"]],
+"Greek loves a “cognate accusative”: ἐφοβήθησαν φόβον μέγαν, “they feared a great fear”. The ending -ησαν with θη in the middle marks the aorist passive (“were afraid”). Many verbs look passive but are translated actively."],
+[17,"Commands","2:10","καὶ εἶπεν αὐτοῖς ὁ ἄγγελος· μὴ φοβεῖσθε, ἰδοὺ γὰρ εὐαγγελίζομαι ὑμῖν χαρὰν μεγάλην ἥτις ἔσται παντὶ τῷ λαῷ","And the angel said to them, “Do not be afraid, for behold, I bring you good news of great joy that will be for all the people”",
+[["εἶπεν","he said"],["μὴ φοβεῖσθε","do not fear!"],["ἰδού","behold!"],["γάρ","for (second position)"],["εὐαγγελίζομαι","I announce good news"],["χαρά","joy"],["λαός","people"]],
+"Prohibitions: μή + present imperative = “stop / don’t be …-ing”. Plural imperative ending -ετε: φοβεῖσθε. εὐαγγελίζομαι is where we get “evangelise”; εὐ- (good) + ἄγγελος (message)."],
+[18,"The big announcement","2:11","ὅτι ἐτέχθη ὑμῖν σήμερον σωτὴρ ὅς ἐστιν χριστὸς κύριος ἐν πόλει Δαυίδ","that today a Saviour was born for you in the city of David, who is Christ the Lord",
+[["ὅτι","that, because"],["ἐτέχθη","was born (passive of τίκτω)"],["ὑμεῖς, ὑμῖν","you (pl.), to you"],["σήμερον","today"],["σωτήρ","saviour"],["χριστός","anointed one, Christ"],["ὅς, ἥ, ὅ","who, which"]],
+"The relative pronoun ὅς ἥ ὅ agrees with its antecedent in gender and number; its case comes from its own clause. ὅς ἐστιν χριστός = “who is Christ”. Often ἐστίν gets a movable ν before a consonant."],
+[19,"The sign","2:12","καὶ τοῦτο ὑμῖν τὸ σημεῖον, εὑρήσετε βρέφος ἐσπαργανωμένον καὶ κείμενον ἐν φάτνῃ","And this will be a sign for you: you will find a baby wrapped in cloths and lying in a manger",
+[["οὗτος, αὕτη, τοῦτο","this"],["σημεῖον","sign"],["εὑρίσκω","find (future εὑρήσω)"],["βρέφος","baby"],["κεῖμαι","lie, be placed"]],
+"Future: -σ- before the ending (εὑρήσετε = “you will find”). ἐσπαργανωμένον is a perfect passive participle (“having been wrapped”): reduplication + -μεν- ending. Spot the participle by the -μενος shape."],
+[20,"Angels sing","2:13–14","Δόξα ἐν ὑψίστοις θεῷ καὶ ἐπὶ γῆς εἰρήνη ἐν ἀνθρώποις εὐδοκίας","Glory to God in the highest, and on earth peace among people of goodwill",
+[["πλῆθος","multitude"],["στρατιά","army, host"],["οὐράνιος","heavenly"],["αἰνέω","praise"],["ὕψιστος","highest"],["θεός","God"],["γῆ","earth"],["εἰρήνη","peace"],["ἄνθρωπος","person"],["εὐδοκία","goodwill, favour"]],
+"No verb here! Greek happily omits “is/be” in exclamations. θεῷ is dative (“to God”), ἐπὶ γῆς is genitive (“on earth”), ἀνθρώποις dative plural. εὐδοκίας is genitive: “of goodwill”. Read the hymn aloud as chant."],
+[21,"Let us go!","2:15","οἱ ποιμένες ἐλάλουν πρὸς ἀλλήλους· διέλθωμεν δὴ ἕως Βηθλέεμ καὶ ἴδωμεν τὸ ῥῆμα τοῦτο τὸ γεγονός","the shepherds were saying to one another, “Let us go over to Bethlehem and see this thing that has happened”",
+[["λαλέω","speak"],["πρὸς ἀλλήλους","to one another"],["διέρχομαι","go through, go over"],["δή","indeed, now"],["ἕως","as far as"],["ὁράω (εἶδον)","see"],["ῥῆμα","word, thing"]],
+"The subjunctive with -ωμεν means “let us…” (hortatory): διέλθωμεν, ἴδωμεν. The imperfect ἐλάλουν (augment + -ον) shows ongoing action: “they were saying”. γεγονός is the perfect of γίνομαι: “has happened”."],
+[22,"They hurry","2:16","καὶ ἦλθαν σπεύσαντες καὶ ἀνεῦραν τήν τε Μαριὰμ καὶ τὸν Ἰωσὴφ καὶ τὸ βρέφος κείμενον ἐν τῇ φάτνῃ","And they went, hurrying, and found Mary and Joseph and the baby lying in the manger",
+[["ἔρχομαι (ἦλθον)","come, go"],["σπεύδω","hurry"],["ἀνευρίσκω","find, discover"],["τε … καί","both … and"],["Μαριάμ","Mary"]],
+"Aorist participles (σπεύσαντες) show an action completed before the main verb: “having hurried”. Many common verbs have irregular aorists you simply memorise: ἔρχομαι/ἦλθον, ὁράω/εἶδον, λέγω/εἶπον."],
+[23,"They tell what they saw","2:17–18","ἰδόντες δὲ ἐγνώρισαν περὶ τοῦ ῥήματος τοῦ λαληθέντος αὐτοῖς … καὶ πάντες οἱ ἀκούσαντες ἐθαύμασαν","And when they saw it, they made known what had been said to them … and all who heard it were amazed",
+[["γνωρίζω","make known"],["περί + gen.","about, concerning"],["παιδίον","little child"],["ἀκούω","hear"],["θαυμάζω","marvel"],["ὑπό + gen.","by (agent)"]],
+"οἱ ἀκούσαντες = “the ones who heard”: article + participle works as a relative clause. ὑπό + genitive marks the agent after a passive verb: λαληθέντων ὑπὸ τῶν ποιμένων, “things said by the shepherds”."],
+[24,"Mary treasures it","2:19–20","ἡ δὲ Μαρία πάντα συνετήρει τὰ ῥήματα ταῦτα συμβάλλουσα ἐν τῇ καρδίᾳ αὐτῆς. καὶ ὑπέστρεψαν οἱ ποιμένες δοξάζοντες καὶ αἰνοῦντες τὸν θεόν","But Mary treasured all these words, pondering them in her heart. And the shepherds returned, glorifying and praising God",
+[["συντηρέω","keep safe, treasure"],["συμβάλλω","ponder, put together"],["καρδία","heart"],["ὑποστρέφω","return"],["δοξάζω","glorify"],["αἰνέω","praise"]],
+"Many verbs are compounds: prefix + base verb (συν + τηρέω, ὑπο + στρέφω). Learn common prefixes (συν- with, ὑπο- under/back, δια- through) and you can guess dozens of new verbs. Note imperfect συνετήρει: ongoing treasuring. Finally, on Christmas Eve, read all of Luke 2:1–20 aloud in Greek, slowly, ideally next to your favourite English translation. Try a Greek text with a facing translation (e.g. SBLGNT or Nestle-Aland). Merry Christmas!"]
+];
+var K="greekAdvent26",st={};
+try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){st={}}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+var td=new Date(),isDec=td.getMonth()===11,today=isDec?td.getDate():0,sel=0;
+for(var i=0;i<D.length;i++){if(D[i][0]===today)sel=i}
+function grid(){var g=document.getElementById("grid"),h="",n=0;
+D.forEach(function(d,i){var dn=st[d[0]];if(dn)n++;
+h+='<button class="door'+(d[0]===today?' today':'')+(dn?' done':'')+(i===sel?' sel':'')+'" data-i="'+i+'"><b>'+d[0]+'</b><span>Dec</span></button>'});
+g.innerHTML=h;
+document.getElementById("count").textContent=n+" of "+D.length+" days learned";
+document.getElementById("fill").style.width=(100*n/D.length)+"%";
+g.onclick=function(e){var b=e.target.closest(".door");if(b){sel=+b.dataset.i;render()}}}
+function render(){var d=D[sel],p=document.getElementById("panel"),on=!!st[d[0]];
+var w=d[5].map(function(x){return"<li><b>"+x[0]+"</b> – "+x[1]+"</li>"}).join("");
+p.innerHTML='<h2>'+d[0]+' December · '+d[1]+'</h2><p class="ref">Luke '+d[2]+'</p><div class="gk">'+d[3]+'</div><p class="en">'+d[4]+'</p><h3>Words to know</h3><ul class="words">'+w+'</ul><h3>Grammar idea</h3><p class="gram">'+d[6]+'</p><button class="mark'+(on?' on':'')+'" id="mk">'+(on?'✓ Learned':'Mark as learned')+'</button><div class="nav"><button id="pv">← previous</button><button id="nx">next →</button></div>';
+document.getElementById("mk").onclick=function(){st[d[0]]=!st[d[0]];save();grid();render()};
+document.getElementById("pv").onclick=function(){if(sel>0){sel--;grid();render()}};
+document.getElementById("nx").onclick=function(){if(sel<D.length-1){sel++;grid();render()}};
+grid()}
+render();
+</script>
+</body>
+</html>
